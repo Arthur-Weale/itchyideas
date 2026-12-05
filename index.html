@@ -1,0 +1,251 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See what people are itching for, and who'd pay for it. Find real demand before you build.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Itchy Ideas — Stop guessing. Start scratching.">
+  <meta property="og:description" content="See what people are itching for, and who'd pay for it. Find real demand before you build.">
+  <meta property="og:url" content="https://itchyideas.example">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Itchy Ideas — Stop guessing. Start scratching.">
+  <meta name="twitter:description" content="See what people are itching for, and who'd pay for it. Find real demand before you build.">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Itchy Ideas — Stop guessing. Start scratching.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #FAF7F2;
+      --ink: #1A1A1A;
+      --accent: #FF5A3C;
+      --muted: #69645E;
+      --line: #E7E0D7;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--paper); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: min(100% - 40px, 1120px);
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    header { padding-top: 27px; }
+    .brand {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      text-decoration: none;
+    }
+    .brand svg { width: 20px; height: 25px; overflow: visible; }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      padding: clamp(65px, 13vh, 132px) 0 64px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 22px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(3.25rem, 11vw, 6.8rem);
+      font-weight: 900;
+      letter-spacing: -0.085em;
+      line-height: 0.94;
+    }
+    h1 .accent { color: var(--accent); }
+    .intro {
+      max-width: 560px;
+      margin: 26px 0 0;
+      color: #4B4742;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      line-height: 1.55;
+    }
+    .how {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin: 54px 0 50px;
+      padding: 23px 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .how-title {
+      margin: 0 0 2px;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 1.25px;
+      text-transform: uppercase;
+    }
+    .step { display: grid; grid-template-columns: 31px 1fr; gap: 11px; align-items: start; }
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border: 1px solid #F1B2A6;
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 850;
+    }
+    .step p { margin: 2px 0 0; color: #514C46; font-size: 14px; line-height: 1.5; }
+    .step strong { color: var(--ink); font-weight: 750; }
+    .signup { max-width: 550px; }
+    .signup-label { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 800; }
+    .signup-row { display: flex; flex-direction: column; gap: 10px; }
+    input[type="email"] {
+      width: 100%;
+      min-height: 54px;
+      border: 1px solid #D8D0C7;
+      border-radius: 7px;
+      outline: none;
+      padding: 0 16px;
+      background: #FFFEFC;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    input[type="email"]::placeholder { color: #938C83; }
+    input[type="email"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #FF5A3C22; }
+    button {
+      min-height: 54px;
+      border: 0;
+      border-radius: 7px;
+      padding: 0 21px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    button:hover:not(:disabled) { transform: translateY(-2px); background: #EF4C30; box-shadow: 0 7px 18px #D947302B; }
+    button:active:not(:disabled) { transform: translateY(0); }
+    button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    button:disabled { opacity: .7; cursor: wait; }
+    .form-message { min-height: 21px; margin: 10px 0 0; color: #6B6259; font-size: 13px; line-height: 1.5; }
+    .form-message.success { color: #34724B; }
+    .form-message.error { color: #B33824; }
+    footer { padding: 18px 0 24px; border-top: 1px solid var(--line); color: #777169; font-size: 12px; }
+    @media (min-width: 640px) {
+      .page { width: min(100% - 72px, 1120px); }
+      header { padding-top: 35px; }
+      .brand { font-size: 19px; }
+      .how { grid-template-columns: 150px repeat(3, 1fr); gap: 22px; align-items: start; margin-top: 62px; }
+      .step { grid-template-columns: 28px 1fr; gap: 8px; }
+      .step p { font-size: 13px; }
+      .signup-row { flex-direction: row; }
+      input[type="email"] { flex: 1; min-width: 0; }
+      button { flex: 0 0 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#top" aria-label="Itchy Ideas home">
+        <svg viewBox="0 0 22 28" aria-hidden="true">
+          <path d="M5 3 1.5 10M12 2 8.5 9M19 4l-3.5 7" fill="none" stroke="#FF5A3C" stroke-linecap="round" stroke-width="3.2" />
+        </svg>
+        <span>Itchy Ideas</span>
+      </a>
+    </header>
+    <main id="top">
+      <p class="eyebrow">A better way to build</p>
+      <h1>Stop guessing.<br>Start <span class="accent">scratching.</span></h1>
+      <p class="intro">See what people are itching for, and who'd pay for it.</p>
+
+      <section class="how" aria-labelledby="how-title">
+        <h2 class="how-title" id="how-title">How it works</h2>
+        <div class="step"><span class="step-number">1</span><p>People post the software problems they wish someone would solve.</p></div>
+        <div class="step"><span class="step-number">2</span><p>The crowd upvotes them, and clicks a <strong>$</strong> if they'd actually pay.</p></div>
+        <div class="step"><span class="step-number">3</span><p>Builders see real demand before writing a line of code.</p></div>
+      </section>
+
+      <form class="signup" id="signup-form" novalidate>
+        <label class="signup-label" for="email">Get first dibs when we launch.</label>
+        <div class="signup-row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="form-message">
+          <button id="submit-button" type="submit">Get early access</button>
+        </div>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <footer>Built by a developer who got tired of guessing.</footer>
+  </div>
+  <script>
+    // Replace this URL with your Google Apps Script web app deployment URL.
+    const SIGNUP_ENDPOINT = "https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec";
+    const form = document.querySelector("#signup-form");
+    const emailInput = document.querySelector("#email");
+    const submitButton = document.querySelector("#submit-button");
+    const message = document.querySelector("#form-message");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitButton.disabled) return;
+
+      const email = emailInput.value.trim();
+      message.className = "form-message";
+      if (!emailPattern.test(email)) {
+        message.textContent = "That email looks a little off. Mind checking it?";
+        message.classList.add("error");
+        emailInput.setAttribute("aria-invalid", "true");
+        emailInput.focus();
+        return;
+      }
+      emailInput.removeAttribute("aria-invalid");
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
+      message.textContent = "";
+
+      try {
+        const response = await fetch(SIGNUP_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ email })
+        });
+        if (!response.ok) throw new Error("Signup request failed");
+        message.textContent = "You're on the list. We'll be in touch when there's something good to scratch.";
+        message.classList.add("success");
+        form.reset();
+        submitButton.textContent = "You're in!";
+      } catch (error) {
+        message.textContent = "Couldn't reach the signup list just now. Give it another go in a moment.";
+        message.classList.add("error");
+        submitButton.disabled = false;
+        submitButton.textContent = "Get early access";
+      }
+    });
+  </script>
+</body>
+</html>
